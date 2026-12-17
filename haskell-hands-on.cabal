@@ -1,0 +1,57 @@
+cabal-version: 3.0
+name: haskell-hands-on
+version: 0.1.0.0
+synopsis: Exercises for the Haskell hands-on
+build-type: Simple
+tested-with: ghc ==9.12.4
+
+flag solutions
+  description: Build the solutions (solutions/) instead of the exercises (src/)
+  default: False
+  manual: True
+
+common defaults
+  ghc-options:
+    -Wall
+    -Wcompat
+    -Widentities
+    -Wincomplete-record-updates
+    -Wincomplete-uni-patterns
+    -Wmissing-home-modules
+    -Wpartial-fields
+    -Wredundant-constraints
+    -Wunused-packages
+    -Wno-type-defaults
+
+  default-language: GHC2021
+
+library
+  import: defaults
+  exposed-modules:
+    Expr
+    PointFree
+    RLE
+
+  build-depends: base >=4.16 && <5
+
+  if flag(solutions)
+    hs-source-dirs: solutions
+  else
+    hs-source-dirs: src
+
+test-suite exercises
+  import: defaults
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  hs-source-dirs: test
+  other-modules:
+    Test.Expr
+    Test.PointFree
+    Test.RLE
+
+  build-depends:
+    base,
+    haskell-hands-on,
+    tasty,
+    tasty-hunit,
+    tasty-quickcheck,
